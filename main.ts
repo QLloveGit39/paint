@@ -33,6 +33,14 @@ input.onButtonPressed(Button.AB, function () {
 input.onButtonPressed(Button.B, function () {
     x = (x + 1) % 5
 })
+// Ấn P1: giảm độ sáng màn hình (mỗi lần chạm giảm 50, xuống dưới 55 thì quay về 255)
+input.onPinPressed(TouchPin.P1, function () {
+    doSang += 0 - 51
+    if (doSang < 51) {
+        doSang = 255
+    }
+    led.setBrightness(doSang)
+})
 function veManHinh () {
     basic.clearScreen()
     // Vẽ toàn bộ pixel đã bật trên canvas
@@ -56,11 +64,13 @@ function veManHinh () {
         }
     }
 }
-// Ấn logo: vẽ lại từ đầu
+// Ấn logo: vẽ lại từ đầu và khôi phục độ sáng mặc định
 input.onLogoEvent(TouchButtonEvent.Touched, function () {
     x = 0
     y = 0
     anConTro = false
+    doSang = 255
+    led.setBrightness(doSang)
     taoLaiCanvas()
     basic.clearScreen()
 })
@@ -68,7 +78,10 @@ let x = 0
 let y = 0
 let canvas: number[][] = []
 let anConTro = false
+let doSang = 0
+doSang = 255
 taoLaiCanvas()
+led.setBrightness(doSang)
 basic.forever(function () {
     veManHinh()
 })
